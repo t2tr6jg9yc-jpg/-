@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2028 수능 예시문항 독서 해설 — 비문학 LAB</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e0c;--bg2:#181714;--surface:#252320;--surface2:#2e2b27;--border:#3a3630;--border2:#4a4540;--text:#e8e2d9;--text2:#a89f94;--text3:#6e6760;--accent:#c9a96e;--accent2:#e8c98a;--accent-dim:rgba(201,169,110,0.12);--accent-glow:rgba(201,169,110,0.06);--comment-bg:#1a2420;--comment-border:#2d4a3e;--comment-text:#8ecfb8;--comment-head:#4db896;--correct:#4db896;--correct-bg:#0f2420;--correct-border:#2d4a3e;--wrong:#c97070;--wrong-bg:#241414;--wrong-border:#4a2d2d;--neutral-bg:#1e1c18;--neutral-border:#3a3630;--radius:6px;--mono:'DM Mono',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Serif KR',serif;font-size:16px;line-height:1.95;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.6;}
+.page{max-width:800px;margin:0 auto;padding:0 32px 120px;position:relative;z-index:1;}
+.nav-tabs{position:sticky;top:0;background:rgba(15,14,12,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;z-index:100;padding:0 32px;margin:0 -32px;}
+.nav-tab{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:16px 20px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;user-select:none;}
+.nav-tab:hover{color:var(--text2);}.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.lab-badge{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--accent);padding:16px 20px;margin-left:auto;opacity:0.7;}
+.tab-panel{display:none;padding-top:48px;}.tab-panel.active{display:block;}
+.book-header{padding:56px 0 48px;border-bottom:1px solid var(--border);margin-bottom:48px;}
+.book-label{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;}
+.book-title{font-size:32px;font-weight:700;color:var(--text);line-height:1.2;letter-spacing:-0.02em;margin-bottom:10px;}
+.book-title span{color:var(--accent);}
+.book-sub{font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--text3);}
+.book-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px;padding-top:20px;border-top:1px solid var(--border);}
+.meta-chip{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.08em;display:flex;align-items:center;gap:6px;}
+.meta-chip::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0.6;display:inline-block;}
+.analysis-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:40px;}
+.analysis-card-title{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;}
+.analysis-row{display:flex;gap:12px;margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-size:13.5px;align-items:baseline;}
+.analysis-label{color:var(--text3);flex-shrink:0;width:80px;font-size:12px;}
+.analysis-value{color:var(--text2);line-height:1.6;}
+.tag-pill{display:inline-block;background:var(--accent-dim);color:var(--accent2);border:1px solid rgba(201,169,110,0.2);border-radius:3px;padding:2px 8px;font-size:11.5px;font-family:var(--mono);margin-right:6px;}
+.guide-banner{background:var(--accent-glow);border:1px solid rgba(201,169,110,0.15);border-radius:var(--radius);padding:14px 18px;margin-bottom:32px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--text2);display:flex;align-items:center;gap:10px;}
+.controls{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;}
+.ctrl-btn{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--text3);background:none;border:1px solid var(--border);border-radius:4px;padding:7px 14px;cursor:pointer;transition:all 0.15s;text-transform:uppercase;}
+.ctrl-btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-dim);}
+.ctrl-btn.edit-active{color:var(--accent2);border-color:var(--accent2);background:rgba(232,201,138,0.08);}
+.section-divider{display:flex;align-items:center;gap:12px;margin:40px 0 24px;}
+.section-label{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;white-space:nowrap;background:var(--bg);padding-right:12px;}
+.section-line{height:1px;flex:1;background:var(--border);}
+.para-divider{display:flex;align-items:center;gap:12px;margin:28px 0 16px;}
+.para-label{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--text3);text-transform:uppercase;white-space:nowrap;}
+.para-line{height:1px;flex:1;background:var(--border);}
+.sentence-block{margin-bottom:3px;border-radius:var(--radius);overflow:hidden;}
+.sentence-trigger{display:flex;align-items:flex-start;gap:14px;padding:13px 16px;cursor:pointer;border-radius:var(--radius);border:1px solid transparent;transition:all 0.18s ease;}
+.sentence-trigger:hover{background:var(--surface);border-color:var(--border);}
+.sentence-block.open .sentence-trigger{background:var(--surface);border-color:var(--border2);border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent;}
+.sentence-num{font-family:var(--mono);font-size:10px;color:var(--text3);padding-top:4px;flex-shrink:0;width:24px;text-align:right;transition:color 0.18s;}
+.sentence-block.open .sentence-num,.sentence-trigger:hover .sentence-num{color:var(--accent);}
+.sentence-text{font-size:15.5px;color:var(--text);line-height:1.85;flex:1;}
+.sentence-text .keyword{color:var(--accent2);font-weight:600;}
+.sentence-text .mark{border-bottom:1px solid var(--accent);padding-bottom:1px;}
+.sentence-arrow{font-size:11px;color:var(--text3);padding-top:5px;flex-shrink:0;transition:all 0.2s ease;}
+.sentence-block.open .sentence-arrow{color:var(--accent);transform:rotate(180deg);}
+.comment-panel{display:none;background:var(--comment-bg);border:1px solid var(--comment-border);border-top:none;border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius);padding:18px 18px 18px 54px;animation:slideDown 0.2s ease;}
+.sentence-block.open .comment-panel{display:block;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.comment-label{font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--comment-head);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.comment-label::after{content:'';height:1px;flex:1;background:var(--comment-border);opacity:0.5;}
+.comment-body{font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.85;color:var(--comment-text);outline:none;min-height:24px;}
+.comment-body[contenteditable="true"]{border-bottom:1px dashed var(--comment-border);padding-bottom:4px;}
+.comment-body strong{color:#6ee8c0;font-weight:500;}.comment-body em{color:var(--accent2);font-style:normal;font-weight:500;}
+.summary-box{margin-top:56px;border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;}
+.summary-header{background:var(--surface2);padding:14px 22px;border-bottom:1px solid var(--border2);}
+.summary-header-text{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;color:var(--accent);}
+.summary-body{padding:24px 22px;font-family:'Noto Sans KR',sans-serif;font-size:14.5px;color:var(--text2);line-height:1.95;min-height:140px;background:var(--bg2);outline:none;}
+.summary-placeholder{color:var(--text3);font-style:italic;font-size:13px;}
+.problem-header{margin:48px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.problem-header-top{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;}
+.problem-num-badge{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(201,169,110,0.25);padding:4px 12px;border-radius:3px;flex-shrink:0;}
+.problem-title{font-size:16px;font-weight:600;color:var(--text);line-height:1.6;flex:1;}
+.problem-type{font-family:var(--mono);font-size:11px;color:var(--text3);flex-shrink:0;}
+.difficulty-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.diff-badge{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:3px;}
+.diff-hard{background:rgba(201,112,112,0.12);color:var(--wrong);border:1px solid rgba(201,112,112,0.2);}
+.diff-med{background:rgba(201,169,110,0.1);color:var(--accent2);border:1px solid rgba(201,169,110,0.2);}
+.diff-easy{background:rgba(77,184,150,0.08);color:var(--correct);border:1px solid rgba(77,184,150,0.2);}
+.problem-point{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;font-family:'Noto Sans KR',sans-serif;font-size:13.5px;color:var(--text2);line-height:1.7;}
+.problem-point-label{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;}
+.bogi-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:16px 0;font-size:14.5px;line-height:1.85;font-family:'Noto Sans KR',sans-serif;}
+.bogi-label{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;}
+.choice-block{margin-bottom:6px;border-radius:var(--radius);overflow:hidden;}
+.choice-trigger{display:flex;align-items:flex-start;gap:14px;padding:13px 16px;cursor:pointer;border:1px solid var(--border);border-radius:var(--radius);transition:all 0.18s ease;background:var(--bg2);}
+.choice-trigger:hover{background:var(--surface);border-color:var(--border2);}
+.choice-block.open .choice-trigger{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent;}
+.choice-block.correct.revealed .choice-trigger{background:var(--correct-bg);border-color:var(--correct-border);}
+.choice-block.correct.revealed .choice-num{color:var(--correct);}
+.choice-block.wrong.revealed .choice-trigger{background:var(--wrong-bg);border-color:var(--wrong-border);}
+.choice-block.wrong.revealed .choice-num{color:var(--wrong);}
+.choice-num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--text3);flex-shrink:0;padding-top:2px;width:20px;text-align:center;}
+.choice-text{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;color:var(--text);line-height:1.75;flex:1;}
+.choice-arrow{font-size:11px;color:var(--text3);padding-top:4px;flex-shrink:0;transition:all 0.2s ease;}
+.choice-block.open .choice-arrow{transform:rotate(180deg);}
+.choice-panel{display:none;border:1px solid var(--neutral-border);border-top:none;border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius);padding:16px 16px 16px 50px;animation:slideDown 0.2s ease;}
+.choice-block.correct.revealed .choice-panel{background:var(--correct-bg);border-color:var(--correct-border);}
+.choice-block.wrong.revealed .choice-panel{background:var(--wrong-bg);border-color:var(--wrong-border);}
+.choice-block:not(.revealed) .choice-panel{background:var(--neutral-bg);border-color:var(--neutral-border);}
+.choice-block.open .choice-panel{display:block;}
+.choice-verdict{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--text3);}
+.choice-verdict::after{content:'';height:1px;flex:1;opacity:0.3;background:var(--text3);}
+.correct.revealed .choice-verdict{color:var(--correct);}.correct.revealed .choice-verdict::after{background:var(--correct);}
+.wrong.revealed .choice-verdict{color:var(--wrong);}.wrong.revealed .choice-verdict::after{background:var(--wrong);}
+.choice-explanation{font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.85;outline:none;min-height:20px;color:var(--text2);}
+.correct.revealed .choice-explanation{color:var(--correct);}.wrong.revealed .choice-explanation{color:#d4948a;}
+.choice-explanation[contenteditable="true"]{border-bottom:1px dashed rgba(255,255,255,0.1);padding-bottom:4px;}
+.answer-banner{display:none;align-items:center;gap:12px;margin:20px 0 8px;padding:12px 16px;background:rgba(77,184,150,0.08);border:1px solid rgba(77,184,150,0.2);border-radius:var(--radius);font-family:'Noto Sans KR',sans-serif;font-size:13px;animation:slideDown 0.3s ease;}
+.answer-banner.revealed{display:flex;}
+.answer-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--correct);text-transform:uppercase;}
+.answer-num{font-size:18px;font-weight:700;color:var(--correct);font-family:var(--mono);}
+.answer-desc{color:var(--text2);font-size:13px;flex:1;}
+.problem-divider{height:1px;background:var(--border);margin:48px 0;}
+.interview-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0;font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.9;color:var(--text2);}
+.interview-box-label{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;}
+.save-toast{position:fixed;bottom:32px;right:32px;background:var(--surface2);border:1px solid var(--comment-border);color:var(--comment-text);font-family:var(--mono);font-size:12px;padding:12px 20px;border-radius:var(--radius);opacity:0;transform:translateY(8px);transition:all 0.3s ease;pointer-events:none;z-index:999;}
+.save-toast.show{opacity:1;transform:translateY(0);}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="save-toast" id="saveToast">✓ 저장 완료</div>
+<div class="page">
+
+<header class="book-header">
+  <div class="book-label">비문학 LAB · 2028학년도 대학수학능력시험 예시문항</div>
+  <h1 class="book-title">독서 <span>11~23번</span> 완전 해설</h1>
+  <div class="book-sub">디지털 영상과 리얼리즘 · 정보 접근제어 · 표현의 자유와 인격권</div>
+  <div class="book-meta">
+    <span class="meta-chip">2028 수능 예시문항</span>
+    <span class="meta-chip">독서 11~23번</span>
+    <span class="meta-chip">지문 3개 · 13문항</span>
+    <span class="meta-chip">비문학 LAB</span>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('reading',this)">지문 해설</div>
+  <div class="nav-tab" onclick="switchTab('problems',this)">문제 풀이</div>
+  <span class="lab-badge">비문학 LAB</span>
+</nav>
+
+<!-- ===================== 지문 해설 탭 ===================== -->
+<div class="tab-panel active" id="tab-reading">
+
+  <div class="guide-banner"><span>↓</span><span>각 문장을 클릭하면 해설 코멘트가 펼쳐집니다.</span></div>
+  <div class="controls">
+    <button class="ctrl-btn" onclick="toggleAll('sentence-block',true)">전체 펼치기</button>
+    <button class="ctrl-btn" onclick="toggleAll('sentence-block',false)">전체 접기</button>
+    <button class="ctrl-btn" id="editBtn" onclick="toggleEdit()">✏ 편집 모드</button>
+    <button class="ctrl-btn" onclick="saveAll(true)">저장</button>
+  </div>
+
+  <!-- ===== 지문 1: 디지털 영상과 리얼리즘 ===== -->
+  <div class="section-divider"><span class="section-label">지문 1 · 11~13번</span><span class="section-line"></span></div>
+
+  <div class="analysis-card">
+    <div class="analysis-card-title">지문 구조 분석</div>
+    <div class="analysis-row"><span class="analysis-label">제목</span><span class="analysis-value">디지털 영상 기술과 리얼리즘</span></div>
+    <div class="analysis-row"><span class="analysis-label">서술 방식</span><span class="analysis-value"><span class="tag-pill">비교·대조</span><span class="tag-pill">개념 정의</span></span></div>
+    <div class="analysis-row"><span class="analysis-label">글의 구조</span><span class="analysis-value">필름 영화의 리얼리즘(베르토프·영화-눈) → 디지털 영화의 등장(마노비치·영화-붓·합성 리얼리즘) → 역설적 현상(프린스·지각적 리얼리즘·트루 라이즈)</span></div>
+    <div class="analysis-row"><span class="analysis-label">핵심 구도</span><span class="analysis-value">필름 영화 = 현실과 연관성 강함(사진적 리얼리즘) vs 디지털 영화 = 현실과 연관성 느슨/없음 → 그럼에도 더 사실적으로 느껴지는 역설(지각적 리얼리즘)</span></div>
+    <div class="analysis-row"><span class="analysis-label">독해 전략</span><span class="analysis-value">세 학자(베르토프·마노비치·프린스)의 개념을 각각 정확히 구분하는 것이 핵심. 13번에서 감독 A의 인터뷰를 지문 개념에 정확히 대응시켜야 한다.</span></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">1문단 — 디지털 영상 기술의 등장과 리얼리즘적 믿음의 흔들림</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">01</span><span class="sentence-text">21세기 들어 보편화된 <span class="keyword">디지털 영상 기술</span>은 영화 미학, 영화 창작 방식, 관객의 영화 체험 등 영화 전반에 걸쳐 큰 변화를 초래했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s01">첫 문장이 지문 전체의 배경을 제시한다. 디지털 영상 기술 = 이 글의 핵심 화제. '영화 전반에 걸쳐 큰 변화'라는 표현이 이후 세 학자의 논의로 이어진다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">02</span><span class="sentence-text">특히 컴퓨터를 이용해 이미지를 가공하는 '<span class="keyword">디지털 후반작업</span>'이 통상적 제작 과정으로 자리 잡으면서 영화는 현실을 사실적으로 재현하는 <span class="keyword">리얼리즘적 매체</span>라는 오랜 믿음이 흔들리기 시작했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s02">디지털 후반작업 = 이미지를 컴퓨터로 가공. 이것이 '리얼리즘적 매체'라는 믿음을 흔들었다는 것이 핵심 갈등 구조. 이어지는 지문 전체가 이 문제를 다룬다.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">2문단 — 필름 영화의 리얼리즘: ㉠베르토프와 '영화-눈'</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">03</span><span class="sentence-text">영화는 처음 발명되었을 때부터 놀라운 현실 재현 능력으로 주목받았다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s03">2문단은 필름 영화의 리얼리즘 논의. '처음 발명되었을 때부터'라는 시간적 표현이 이후 디지털 영화와의 대비를 예고한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">04</span><span class="sentence-text">카메라의 셔터가 작동하면 피사체의 이미지가 필름에 새겨진다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s04">필름 영화의 물리적 원리. 셔터 → 이미지가 필름에 각인. 이것이 현실과의 연관성을 만든다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">05</span><span class="sentence-text">필름 표면에 각인된 이미지는 영화가 촬영되는 순간에 영화 속 인물, 사물, 공간이 <span class="keyword">실제로 카메라 앞에 존재했음</span>을 확인해 준다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s05">필름 영화의 핵심 특성: 이미지 = 피사체가 실제로 존재했다는 증거. 이것이 '사진적 리얼리즘'의 근거다. 11번 선지 ④('영화가 기록이자 증언이라는 주장은 이미지와 현실 사이에 실제적인 연관성이 존재한다는 의미')의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">06</span><span class="sentence-text">따라서 영화는 하나의 <span class="keyword">기록이자 증언</span>으로 인식되었다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s06">필름 영화 = 기록이자 증언. 앞 문장의 결론. 이것이 리얼리즘의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">07</span><span class="sentence-text">㉠ <span class="keyword">지가 베르토프</span>는 역동적인 현실 세계를 회화나 사진보다 더 사실적으로 재현하는 영화의 리얼리즘적 역량을 '<span class="keyword">영화-눈</span>'이라고 명명했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s07">베르토프의 핵심 개념: <strong>영화-눈</strong> = 영화의 리얼리즘적 역량. 회화·사진보다 더 사실적. 12번에서 ㉠의 관점 = '영화의 현실 재현 능력'을 중요하게 생각한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">08</span><span class="sentence-text">그는 '<span class="keyword">영화-눈</span>'이 인간의 지각을 확장하여 현실에 대한 <span class="keyword">정확하고 총체적인 인식</span>을 제공한다고 생각했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s08">영화-눈의 기능: 인간 지각 확장 → 정확하고 총체적인 현실 인식 제공. 13번에서 감독 A가 '삶의 다양한 양상들이 제 영화에 드러나기를 원했다'는 발언이 베르토프의 총체적 인식과 연결된다.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">3문단 — 디지털 영화: ㉡마노비치와 '영화-붓'·합성 리얼리즘</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">09</span><span class="sentence-text">필름 영화와 달리 디지털 영화에서는 현실과 영화 이미지 사이의 연관성이 <span class="keyword">매우 느슨하거나, 아예 존재하지 않는다</span>.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s09">핵심 대비 문장. 필름 = 현실과 연관 강함 ↔ 디지털 = 연관성 느슨하거나 없음. 이 문장이 이후 모든 논의의 전제다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">10</span><span class="sentence-text">디지털 영화에서 이미지는 <span class="keyword">0과 1의 이산적인 전자 정보</span>로 저장되며, 이 정보들은 디지털 후반작업 과정에서 <span class="keyword">변형</span>되기 때문이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s10">앞 문장의 이유 설명. 0과 1의 정보 = 변형 가능. 11번 선지 ⑤('디지털 영화에서 이미지는 0과 1의 정보로 투사되며 관객은 이 정보를 인지 가능한 형태로 전환하여 받아들인다')는 틀렸다 — 0과 1의 정보가 투사되는 것이 아니라, 지각 가능한 형태로 전환되어 스크린에 투사된다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">11</span><span class="sentence-text">더 나아가 여러 개의 이미지를 합성하거나, 카메라를 사용하지 않고 <span class="keyword">컴퓨터 그래픽만으로</span> 가상의 인물과 공간을 만들어 내는 것도 가능해졌다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s11">디지털 기술의 극단적 가능성: 카메라 없이도 이미지 생성 가능. 이것이 현실과의 연관성을 완전히 끊을 수 있다는 것.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">12</span><span class="sentence-text">㉡ <span class="keyword">레프 마노비치</span>는 디지털 기술의 도입으로 인해 '영화-눈'의 시대가 지나가고 '<span class="keyword">영화-붓</span>'의 시대가 열렸다고 주장한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s12">마노비치의 핵심 개념: <strong>영화-붓</strong>. 영화-눈(필름·현실 재현) → 영화-붓(디지털·상상 표현). 12번 선지 ③('㉡은 카메라가 대상을 포착하는 역량을 중요하게 생각하겠군')은 틀렸다 — 영화-붓은 카메라 역량이 아니라 상상의 세계를 그려내는 역량을 중시한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">13</span><span class="sentence-text">그는 현실의 사실적 재현을 넘어 상상의 세계를 그려 내는, 이른바 '<span class="keyword">합성 리얼리즘</span>'의 시대로 진입하면서, 영화는 사진보다 <span class="keyword">회화나 애니메이션에 더 가까워졌다</span>고 말한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s13">합성 리얼리즘 = 상상의 세계를 그려내는 것. 영화가 사진(현실 기반)보다 회화·애니메이션(상상 기반)에 가까워졌다는 주장. 12번 선지 ①('㉠은 회화에 대한 영화의 우위를 주장')과 비교 — 베르토프는 영화가 회화보다 더 사실적이라고 했으므로 맞다.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">4문단 — 역설: ㉢프린스와 '지각적 리얼리즘'·트루 라이즈</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">14</span><span class="sentence-text">그런데 변형되고 가공된 디지털 이미지가 오히려 영화의 <span class="keyword">사실적인 느낌을 강화하는 역설적인 현상</span>이 발생하기도 한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s14">역설 제시: 가공된 이미지가 오히려 더 사실적으로 느껴진다. 이것이 4문단의 핵심 주제.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">15</span><span class="sentence-text">㉢ <span class="keyword">스티븐 프린스</span>는 컴퓨터 그래픽으로 가공된 이미지를 관객이 사실적이라고 인식하는 '<span class="keyword">트루 라이즈</span>', 즉 '<span class="keyword">진짜 거짓말</span>' 현상을 '<span class="keyword">지각적 리얼리즘</span>'이라고 정의한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s15">프린스의 핵심 개념: <strong>지각적 리얼리즘 = 트루 라이즈(진짜 거짓말)</strong>. 가공된 이미지를 관객이 사실적이라고 인식하는 현상. 11번 선지 ③의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">16</span><span class="sentence-text">그는 영화가 보여 주는 대상이 현실에 존재한다는 믿음에 기반한 '<span class="keyword">사진적 리얼리즘</span>'은 더 이상 유효하지 않으며, 컴퓨터 그래픽을 통해 인위적으로 변형된 이미지에서 더 강한 사실감을 느끼는 <span class="keyword">관객의 심리</span>에 대해 주목해야 한다고 주장한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s16">프린스의 핵심 주장: 사진적 리얼리즘(현실 기반) 대신 관객의 심리(지각적 리얼리즘)에 주목. 12번 선지 ②('㉠은 영화의 현실 재현 능력을, ㉢은 영화를 보는 관객의 인식을 중요하게 생각하겠군') = 정답의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">17</span><span class="sentence-text">디지털 영화에서 관객이 보는 것은 <span class="keyword">0과 1로 이루어진 정보가 아니라</span>, 지각 가능한 형태로 전환되어 스크린에 투사된 이미지이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s17">11번 선지 ⑤를 직접 반박하는 문장. 관객이 보는 것 = 0과 1의 정보 자체가 아니라 지각 가능한 형태로 전환된 이미지. 선지 ⑤('이미지는 0과 1의 정보로 투사되며 관객은 이 정보를 인지 가능한 형태로 전환하여 받아들인다')가 틀린 이유.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">18</span><span class="sentence-text">따라서 필름 영화의 이미지와는 <span class="keyword">다른 관점</span>에서 디지털 이미지의 실재성 문제를 고찰할 필요가 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r1s18">지문의 결론. 디지털 이미지는 필름 영화의 기준(사진적 리얼리즘)이 아닌 다른 관점(지각적 리얼리즘)으로 봐야 한다.</div></div>
+  </div>
+
+  <!-- ===== 지문 2: 정보 접근제어 ===== -->
+  <div class="section-divider"><span class="section-label">지문 2 · 14~17번</span><span class="section-line"></span></div>
+
+  <div class="analysis-card">
+    <div class="analysis-card-title">지문 구조 분석</div>
+    <div class="analysis-row"><span class="analysis-label">제목</span><span class="analysis-value">정보 시스템 접근제어</span></div>
+    <div class="analysis-row"><span class="analysis-label">서술 방식</span><span class="analysis-value"><span class="tag-pill">개념 정의</span><span class="tag-pill">분류</span></span></div>
+    <div class="analysis-row"><span class="analysis-label">글의 구조</span><span class="analysis-value">접근·객체·주체·접근제어 정의 → 보안등급·접근제어행렬·접근제어목록 → ㉠임의적 접근제어 vs ㉡강제적 접근제어 → ㉮벨라파둘라 모델(기밀 유출 방지) vs 비바 모델(신뢰도 유지)</span></div>
+    <div class="analysis-row"><span class="analysis-label">독해 전략</span><span class="analysis-value">벨라파둘라·비바 모델의 읽기/쓰기 권한 규칙을 표로 정리하는 것이 핵심. 17번 보기 문제에서 비바 모델 규칙을 정확히 적용해야 한다.</span></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">1문단 — 기본 개념: 접근, 객체, 주체, 접근제어</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">19</span><span class="sentence-text">정보 시스템에 대한 '<span class="keyword">접근</span>'이란 시스템 자원을 사용하기 위해 시스템과 상호 작용하는 작업을 의미한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s01">접근의 정의: 시스템 자원을 사용하기 위한 상호 작용. 14번 선지 ③의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">20</span><span class="sentence-text">이때 정보의 '<span class="keyword">객체</span>'는 접근의 대상이 되는 시스템 또는 시스템 자원을, 정보의 '<span class="keyword">주체</span>'는 접근을 통해 특정 목적을 달성하고자 하는 사람 또는 프로그램 등을 의미한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s02">객체 = 접근의 대상(시스템·자원), 주체 = 접근하는 자(사람·프로그램). 이 개념이 지문 전체에 반복 사용된다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">21</span><span class="sentence-text">'<span class="keyword">접근제어</span>'는 적절한 권한을 가진 정보 주체만이 정보 객체에 접근할 수 있도록 통제하는 기술이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s03">접근제어의 정의: 권한 있는 주체만 객체에 접근 가능하도록 통제.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">2문단 — 보안등급, 접근제어행렬, 접근제어목록</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">22</span><span class="sentence-text">접근제어에서는 <span class="keyword">보안등급</span>에 따라 접근 권한이 관리되는데, 이때 '보안등급'은 정보 주체와 객체에 부여된 <span class="keyword">중요도 또는 신뢰도</span>를 나타낸다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s04">보안등급 = 중요도 또는 신뢰도. 14번 선지 ④의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">23</span><span class="sentence-text">인터넷 카페에서 등급에 따라 읽기 또는 쓰기 권한을 주는 것은 이러한 예에 해당한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s05">보안등급 기반 접근 권한의 친숙한 예시. 이해를 돕는 구체적 사례.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">24</span><span class="sentence-text">'<span class="keyword">접근제어행렬</span>'은 정보 주체를 행으로, 정보 객체를 열로 구성한 테이블로서, 객체에 대한 주체의 접근 권한은 해당 주체의 행과 해당 객체의 열이 만나는 셀에 기록된다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s06">접근제어행렬: 주체=행, 객체=열, 권한=셀. 17번 보기의 표가 이 구조다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">25</span><span class="sentence-text">'<span class="keyword">접근제어목록</span>'은 특정 객체에 대한 접근 권한을 갖는 주체가 나열된 목록이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s07">접근제어목록: 특정 객체를 기준으로 접근 가능한 주체 목록. 14번 선지 ⑤('특정 정보 주체가 접근할 수 있는 정보 객체를 목록화')는 반대다 — 목록화 기준이 주체가 아닌 객체다.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">3문단 — ㉠임의적 접근제어 vs ㉡강제적 접근제어</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">26</span><span class="sentence-text">접근제어에는 임의적 접근제어, 강제적 접근제어 등이 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s08">두 유형 제시. 이어지는 두 문단에서 각각 설명한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">27</span><span class="sentence-text">㉠ '<span class="keyword">임의적 접근제어</span>'에서는 정보 객체의 <span class="keyword">소유자</span>가 해당 객체에 대한 보안등급을 부여한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s09">임의적 접근제어의 핵심: 객체의 소유자가 보안등급 부여. 소유자 중심.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">28</span><span class="sentence-text">또한 객체에 대한 주체의 접근 권한 역시 해당 정보 객체의 <span class="keyword">소유자가 결정</span>한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s10">임의적 접근제어: 접근 권한도 소유자가 결정. 소유자에게 모든 권한 집중.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">29</span><span class="sentence-text">따라서 임의적 접근제어에서 접근 권한을 표현할 때는 <span class="keyword">접근제어목록</span>이 주로 사용된다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s11">임의적 접근제어 = 접근제어목록 주로 사용. 14번 선지 ②의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">30</span><span class="sentence-text">임의적 접근제어는 구현이 쉽고 권한 관리가 <span class="keyword">유연</span>한 방식이지만, 정보 객체의 소유자가 접근 권한을 임의로 변경할 수 있어서 <span class="keyword">접근 권한의 일률적 통제가 어렵다</span>는 문제가 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s12">임의적 접근제어의 장단점: 장점=유연, 단점=일률적 통제 어려움. 15번 비교 문제의 핵심.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">31</span><span class="sentence-text">㉡ '<span class="keyword">강제적 접근제어</span>'에서는 보안등급 부여와 접근 권한의 관리가 <span class="keyword">중앙화된 방식</span>으로 수행된다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s13">강제적 접근제어의 핵심: 중앙화. 소유자가 아닌 중앙에서 관리. 15번 선지 ①의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">32</span><span class="sentence-text">따라서 접근 권한을 <span class="keyword">일률적으로 통제</span>할 수 있다는 장점이 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s14">강제적 접근제어의 장점: 일률적 통제 가능. 임의적의 단점을 보완하는 방식.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">33</span><span class="sentence-text">강제적 접근제어에는 벨라파둘라 모델과 비바 모델 등이 있는데, ㉮ <span class="keyword">벨라파둘라 모델</span>은 <span class="keyword">기밀 정보의 유출 방지</span>에 적합하고, <span class="keyword">비바 모델</span>은 <span class="keyword">정보의 신뢰도 유지</span>에 적합하다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s15">두 모델 대비: 벨라파둘라=기밀 유출 방지 / 비바=신뢰도 유지. 16번 문제가 ㉮의 이유를 묻는다.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">4문단 — 벨라파둘라 모델과 비바 모델: 읽기/쓰기 규칙</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">34</span><span class="sentence-text">정보 객체가 문서이고 정보 주체가 객체에 대한 읽기와 쓰기 권한을 갖는다고 가정했을 때, <span class="keyword">벨라파둘라 모델</span>에서 정보 주체는 자신보다 <span class="keyword">높은 등급의 문서를 읽는 것이 금지</span>되지만, 등급이 같거나 낮은 문서에 대해서는 읽는 것이 가능하다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s16">벨라파둘라 읽기 규칙: 자신보다 높은 등급 문서 읽기 ❌ / 같거나 낮은 등급 읽기 ✅. 기밀 정보가 낮은 등급 주체에게 노출되지 않도록 보호.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">35</span><span class="sentence-text">또한 정보 주체는 자신보다 <span class="keyword">낮은 등급의 문서에 쓰는 것은 금지</span>되지만, 등급이 같거나 높은 문서에 쓰는 것은 허용된다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s17">벨라파둘라 쓰기 규칙: 자신보다 낮은 등급 문서에 쓰기 ❌ / 같거나 높은 등급에 쓰기 ✅. 이유: 낮은 등급에 쓰면 기밀 정보가 유출될 수 있으므로. 이것이 16번 ㉮의 이유.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">36</span><span class="sentence-text"><span class="keyword">비바 모델</span>에서 정보 주체는 자신보다 <span class="keyword">높은 등급의 문서에 대해서는 쓰기 권한이 없지만</span>, 등급이 같거나 낮은 문서에 대해서는 쓰기가 가능하다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s18">비바 쓰기 규칙: 자신보다 높은 등급에 쓰기 ❌ / 같거나 낮은 등급에 쓰기 ✅. 벨라파둘라와 반대.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">37</span><span class="sentence-text">또한 정보 주체는 자신보다 <span class="keyword">낮은 등급의 문서에 대해서는 읽기 권한이 없지만</span>, 등급이 같거나 높은 문서를 읽는 것이 허용된다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s19">비바 읽기 규칙: 자신보다 낮은 등급 문서 읽기 ❌ / 같거나 높은 등급 읽기 ✅. 벨라파둘라 읽기 규칙과 반대.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">38</span><span class="sentence-text">정보 주체는 자신보다 낮은 등급의 문서에 포함된 <span class="keyword">신뢰도가 낮은 정보를 참조</span>함으로써 자신이 보유한 정보의 <span class="keyword">신뢰도를 떨어뜨릴 수 있는데</span>, 비바 모델에서는 이를 방지할 수 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r2s20">비바 모델이 신뢰도 유지에 적합한 이유: 낮은 등급(신뢰도 낮은) 문서를 읽으면 자신의 정보 신뢰도가 낮아질 수 있으므로 이를 금지. 17번 선지 ⑤의 근거.</div></div>
+  </div>
+
+  <!-- ===== 지문 3: 표현의 자유와 인격권 ===== -->
+  <div class="section-divider"><span class="section-label">지문 3 · 18~23번</span><span class="section-line"></span></div>
+
+  <div class="analysis-card">
+    <div class="analysis-card-title">지문 구조 분석</div>
+    <div class="analysis-row"><span class="analysis-label">제목</span><span class="analysis-value">(가) 표현의 자유 / (나) 인격권 침해와 구제 방법</span></div>
+    <div class="analysis-row"><span class="analysis-label">서술 방식</span><span class="analysis-value"><span class="tag-pill">분류</span><span class="tag-pill">원리 적용</span></span></div>
+    <div class="analysis-row"><span class="analysis-label">글의 구조</span><span class="analysis-value">(가) 사전억제 금지원칙·과잉금지원칙 → 표현 규제 방식 변화·익명 표현 확대·명예훼손 책임 완화 / (나) 삭제 요청·기사삭제청구권·정정·반론·추후보도 청구권·방영금지가처분</span></div>
+    <div class="analysis-row"><span class="analysis-label">독해 전략</span><span class="analysis-value">21번에서 ㉠(과잉금지원칙)으로 ㉡(방영금지가처분)을 비판하는 구조 파악. 과잉금지원칙의 4요소(목적의 정당성·수단의 적절성·침해의 최소성·법익의 균형성)를 각 선지에 정확히 적용해야 한다.</span></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">(가) 1문단 — 표현의 자유와 두 원칙</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">39</span><span class="sentence-text">표현의 자유는 개인의 인격 발현과 민주주의의 유지 발전을 위해 필수적이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s01">표현의 자유의 중요성 제시. 19번 선지 ②('개인의 명예 보호와 민주주의 발전')는 틀렸다 — '개인의 인격 발현'이 맞는 표현.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">40</span><span class="sentence-text">표현의 자유가 보장되지 않으면 다양한 사상과 의견이 공론의 장에 진입하지 못한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s02">표현의 자유가 필요한 이유 보강.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">41</span><span class="sentence-text">표현의 자유가 보장되기 위해서는 ㉠ '<span class="keyword">사전억제의 금지원칙</span>'과 '<span class="keyword">과잉금지원칙</span>'의 적용이 필요하다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s03">두 원칙 제시. ㉠이 두 원칙 모두를 지칭한다는 것을 파악해야 21번 문제를 풀 수 있다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">42</span><span class="sentence-text"><span class="keyword">사전억제의 금지원칙</span>은 표현하려는 내용을 사전에 심사하여 억제해서는 안 된다는 것이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s04">사전억제 금지원칙: 사전 심사·억제 금지. 21번 선지 ①('행정 기관이 주체가 되어 심사하는 것이 아니므로 사전억제의 금지원칙에 위반되지 않는다')의 판단 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">43</span><span class="sentence-text"><span class="keyword">과잉금지원칙</span>이란, 기본권을 제한하는 법률은 '<span class="keyword">목적의 정당성</span>', '<span class="keyword">수단의 적절성</span>', '<span class="keyword">침해의 최소성</span>' 그리고 '<span class="keyword">법익의 균형성</span>'을 모두 충족해야 한다는 것이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s05">과잉금지원칙의 4요소. 21번 전체가 이 4요소를 방영금지가처분에 적용하는 문제다. 반드시 암기.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">44</span><span class="sentence-text">이들 원칙은 표현의 자유의 본질을 침해하는 것을 막는 데 기여한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s06">두 원칙의 역할 정리.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">(가) 2문단 — 표현 규제 방식의 변화: 사전심의제 → 사후심의</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">45</span><span class="sentence-text">이러한 원칙을 반영하여 표현의 자유를 제한하는 방식, 범위, 대상에 의미 있는 변화가 있었다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s07">이하 세 단락에서 방식·범위·대상의 변화를 각각 설명한다는 것을 예고.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">46</span><span class="sentence-text">우선 표현을 규제하는 <span class="keyword">방식</span>이 변했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s08">첫 번째 변화: 규제 방식.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">47</span><span class="sentence-text">헌법재판소는 방송 광고 등 상업적 표현물과 일반 영상물에 대한 <span class="keyword">사전심의제도</span>가 행정 기관이 주체가 되어 운영된다는 점에서, 우리 헌법이 금지하는 <span class="keyword">검열</span>에 해당한다고 결정했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s09">사전심의제도 = 검열로 판단. 이유: 행정 기관이 주체. 19번 선지 ⑤('행정 기관이 주체가 되어 진행되었기 때문')의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">48</span><span class="sentence-text">이들 영역의 심의는 법적인 <span class="keyword">사후심의</span>나 자율적인 사전심의로 대체되었다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s10">사전심의제 → 사후심의 또는 자율적 사전심의로 대체. 19번 선지 ①('상업적 광고에 대한 심의는 사후에만 허용된다')은 틀렸다 — 자율적 사전심의도 가능하다.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">(가) 3문단 — 익명 표현 범위의 확대: 본인확인제 위헌</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">49</span><span class="sentence-text">또한 익명 표현의 <span class="keyword">범위</span>가 확대되었다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s11">두 번째 변화: 익명 표현 범위 확대.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">50</span><span class="sentence-text">인터넷 게시판에 글을 쓰려는 사람들이 사전에 요구받았던 <span class="keyword">본인확인제</span>를 헌법재판소는 <span class="keyword">위헌</span>으로 결정했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s12">본인확인제 = 위헌. 이하에서 과잉금지원칙 4요소로 판단 과정을 설명한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">51</span><span class="sentence-text">헌법재판소는 인터넷에서 건전한 정보의 유통을 추구하려는 이 제도가 가진 <span class="keyword">목적의 정당성</span>을 인정하였다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s13">본인확인제 판단: 목적의 정당성 ✅ 인정.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">52</span><span class="sentence-text">또 본인 확인이 목적 달성에 기여한다는 점에서 <span class="keyword">수단의 적절성</span>도 인정하였다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s14">본인확인제 판단: 수단의 적절성 ✅ 인정.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">53</span><span class="sentence-text">그러나 본인확인제는 익명 표현의 장점까지 포괄적으로 제한하므로 <span class="keyword">침해의 최소성</span>은 인정하지 않았다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s15">본인확인제 판단: 침해의 최소성 ❌ 불인정. 익명 표현의 장점까지 포괄적으로 제한하기 때문.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">54</span><span class="sentence-text">또한 표현의 자유를 제한하여 얻는 이익에 비해 달성되는 공익이 크지 않다는 점에서 <span class="keyword">법익의 균형성</span>도 인정하지 않았다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s16">본인확인제 판단: 법익의 균형성 ❌ 불인정. 결론: 4요소 중 2개 불인정 → 위헌.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">(가) 4문단 — 명예훼손 책임 완화: 공적 인물·공적 사안의 법리</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">55</span><span class="sentence-text">또 일부 <span class="keyword">대상</span>에 대한 명예훼손 책임이 완화되었다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s17">세 번째 변화: 대상에 따른 명예훼손 책임 완화.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">56</span><span class="sentence-text">2002년 대법원은 '<span class="keyword">공적 인물·공적 사안의 법리</span>'를 도입했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s18">2002년 대법원의 법리 도입. 이하에서 내용 설명.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">57</span><span class="sentence-text">공적 인물이나 공적 사안에 대한 언론 보도와 사적 인물이나 사적 사안에 대한 언론 보도의 <span class="keyword">명예훼손 책임을 달리 취급</span>해야 한다는 것이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s19">공적 vs 사적의 구분이 핵심.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">58</span><span class="sentence-text">후자(사적 인물·사적 사안)의 경우 <span class="keyword">인격권의 보호</span>가 우선할 수 있으나, 전자(공적 인물·공적 사안)의 경우 언론 보도의 <span class="keyword">법적 책임이 완화</span>되어야 한다는 이 법리는 법원의 명예훼손 재판 기준으로 유지되고 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s20">사적 = 인격권 우선 / 공적 = 언론 책임 완화. 19번 선지 ③('공적 인물에 대한 인격권과 표현의 자유가 대립할 때는 표현의 자유를 우위에 둔다')의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">59</span><span class="sentence-text">법원은 공직자나 정치인 등의 도덕성이나 업무 처리에 대한 비판적 보도로 인해 생길 수 있는 언론의 법적 책임을 완화하고 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s21">공직자·정치인의 도덕성·업무 처리 = 비판적 보도에 대한 언론 책임 완화.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">60</span><span class="sentence-text">공론의 장에 나선 공적 인물의 명예나 초상권 등의 인격권은 표현의 자유를 위해 한발 물러서야 한다는 것이다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s22">공적 인물 = 인격권이 표현의 자유에 양보해야 한다는 원칙.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">(나) 1문단 — 디지털 공간의 인격권 침해와 게시물 삭제</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">61</span><span class="sentence-text">디지털 공간에서는 개인의 인격권을 침해하는 정보가 쉽게 확산된다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s23">(나)의 배경 제시. (가)의 표현의 자유 논의와 대비되는 인격권 보호 측면.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">62</span><span class="sentence-text">개인의 사생활을 침해하거나 명예를 훼손하는 정보는 법적 절차를 통해 삭제가 가능하다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s24">인격권 침해 정보 = 법적 절차로 삭제 가능. 이하에서 구체적 방법들을 설명한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">63</span><span class="sentence-text">일반 이용자가 작성한 게시물이나 댓글의 경우, '<span class="keyword">정보통신망법</span>'에 의거 정보통신서비스 제공자에게 피해 사실을 소명하고, 삭제를 요청할 수 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s25">게시물·댓글 삭제 방법: 정보통신망법 → 서비스 제공자에게 소명 후 삭제 요청.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">64</span><span class="sentence-text">삭제 요청을 받은 서비스 제공자는 해당 게시물을 지체 없이 삭제해야 한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s26">서비스 제공자의 의무: 지체 없이 삭제.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">65</span><span class="sentence-text">만약 언론의 보도 기사에 의해 인격권이 침해되고 있다면, 법원 혹은 언론중재위원회를 통한 <span class="keyword">기사삭제청구권</span>의 행사를 고려해 볼 수 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s27">언론 보도 기사 → 기사삭제청구권. 20번 선지 ①('법률에 규정된 기사삭제청구권을 사용할 수 있다')은 틀렸다 — '법률에 규정은 없지만 판례를 통해 인정'된다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">66</span><span class="sentence-text">기사삭제청구권은 <span class="keyword">법률에 규정은 없지만</span>, 법원은 그 기사가 허위이며 중대하고 현저한 침해가 계속되는 경우 기사 삭제의 청구를 판례를 통해 인정하고 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s28">기사삭제청구권의 핵심: 법률 규정 없음 + 판례로 인정. 요건: ①기사가 허위 ②중대하고 현저한 침해 계속.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">67</span><span class="sentence-text">이때 기사의 <span class="keyword">허위성은 피해자가 입증</span>해야 한다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s29">입증 책임 = 피해자. 20번 선지 ⑤의 근거.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">(나) 2문단 — 정정·반론·추후보도청구권</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">68</span><span class="sentence-text">언론의 보도 기사에 대해서는 언론사, 언론중재위원회 또는 법원에 <span class="keyword">정정보도</span>나 <span class="keyword">반론보도</span>, <span class="keyword">추후보도</span>를 청구할 수도 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s30">세 가지 청구권 제시. 이하에서 각각 정의한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">69</span><span class="sentence-text">'언론중재법'은 언론 보도가 <span class="keyword">진실하지 않을 때</span> 진실에 부합하게 고쳐 달라고 요구할 수 있는 <span class="keyword">정정보도청구권</span>을 규정하고 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s31">정정보도청구권: 보도가 진실하지 않을 때, 진실에 부합하게 고쳐달라고 요구. 20번 선지 ②의 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">70</span><span class="sentence-text">언론 보도의 <span class="keyword">진실 여부와 관계없이</span> 그에 대립되는 반박적 주장을 보도해 달라고 요구하는 <span class="keyword">반론보도청구권</span>을 규정하고 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s32">반론보도청구권: 진실 여부 무관하게 반박 주장 요구 가능. 정정보도와의 차이를 구분해야 한다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">71</span><span class="sentence-text">또 범죄 혐의가 있다거나 형사상의 조치를 받았다고 언론이 보도했으나 <span class="keyword">무죄 확정판결 또는 혐의없음으로 사건이 종결</span>되었을 때 이를 보도해 달라고 요구할 수 있는 <span class="keyword">추후보도청구권</span>을 규정하고 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s33">추후보도청구권: 무죄·혐의없음으로 종결됐을 때 그 사실을 보도해달라고 요구. 23번 선지 ②의 근거.</div></div>
+  </div>
+
+  <div class="para-divider"><span class="para-label">(나) 3문단 — 방영금지가처분과 ㉡</span><span class="para-line"></span></div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">72</span><span class="sentence-text">자신에 대한 허위 정보가 시사 보도 프로그램을 통해 방송될 예정이라면, 법원에 <span class="keyword">방영금지가처분</span>을 신청해 그 내용이 방송되지 않도록 할 수도 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s34">방영금지가처분: 방송 전에 금지 신청. 사전 억제의 일종.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">73</span><span class="sentence-text">방송될 내용이 <span class="keyword">진실이 아니고</span> 피해자에게 <span class="keyword">회복하기 어려운 중대하고 현저한 손해</span>를 입힐 수 있는 경우 법원의 판단하에 방영금지가처분 신청이 인용될 수 있다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="command-body" data-key="r3s35">방영금지가처분 요건: ①진실 아님 ②회복하기 어려운 중대하고 현저한 손해. 23번 선지 ⑤의 판단 근거.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">74</span><span class="sentence-text">㉡ <span class="keyword">방영금지가처분제도</span>가 위헌이라는 주장이 있지만 헌법재판소는 방영금지가처분이 <span class="keyword">과잉금지원칙에 위배되지 않는다</span>고 판단했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s36">헌법재판소의 판단: 방영금지가처분 = 과잉금지원칙 위배 안 됨. 21번은 반대로 '㉠으로 ㉡을 비판'하는 내용을 묻는다.</div></div>
+  </div>
+
+  <div class="sentence-block" onclick="toggle(this)">
+    <div class="sentence-trigger"><span class="sentence-num">75</span><span class="sentence-text">또한 검열에 해당한다는 점도 부인했다.</span><span class="sentence-arrow">▾</span></div>
+    <div class="comment-panel"><div class="comment-label">comment</div><div class="comment-body" data-key="r3s37">방영금지가처분 = 검열 해당 ❌. 21번 선지 ①('행정 기관이 주체가 되어 심사하는 것이 아니므로 사전억제의 금지원칙에 위반되지 않는다')의 근거.</div></div>
+  </div>
+
+  <div class="summary-box">
+    <div class="summary-header"><span class="summary-header-text">✏️ 지문 총평 — 선생님 코멘트</span></div>
+    <div class="summary-body" data-key="summary_all"><span class="summary-placeholder">세 지문에 대한 선생님의 총평을 여기에 작성해 주세요.</span></div>
+  </div>
+
+</div>
+
+<!-- ===================== 문제 풀이 탭 ===================== -->
+<div class="tab-panel" id="tab-problems">
+
+  <div class="guide-banner"><span>↓</span><span>각 선지를 클릭하면 해설이 펼쳐집니다.</span></div>
+  <div class="controls">
+    <button class="ctrl-btn" onclick="toggleAll('choice-block',true)">전체 펼치기</button>
+    <button class="ctrl-btn" onclick="toggleAll('choice-block',false)">전체 접기</button>
+    <button class="ctrl-btn" id="editBtn2" onclick="toggleEdit()">✏ 편집 모드</button>
+    <button class="ctrl-btn" onclick="saveAll(true)">저장</button>
+  </div>
+
+  <!-- ===== 11번 ===== -->
+  <div class="section-divider"><span class="section-label">지문 1 · 디지털 영상과 리얼리즘</span><span class="section-line"></span></div>
+
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">11번</span><span class="problem-title">윗글을 읽고 이해한 내용으로 적절하지 않은 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-med">오답률 중</span><span class="diff-badge diff-med">내용 이해형</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>세 학자의 개념(영화-눈·영화-붓·지각적 리얼리즘)과 필름·디지털 영화의 특성을 정확히 파악하고 있는지를 묻는다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">⑤</span><span class="answer-desc">디지털 영화에서 이미지는 0과 1의 정보로 저장되지만, 관객이 보는 것은 '지각 가능한 형태로 전환되어 스크린에 투사된 이미지'이다. 0과 1의 정보 자체가 투사되는 것이 아니다.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">필름 영화와 디지털 영화는 이미지의 실재성 측면에서 차이가 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q11c1">필름 = 피사체가 실제로 존재했음을 확인해줌 / 디지털 = 현실과 연관성 느슨하거나 없음. 실재성 차이 있다. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">디지털 영화는 영화의 리얼리즘적 속성에 대한 인식의 전환을 초래했다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q11c2">"리얼리즘적 매체라는 오랜 믿음이 흔들리기 시작했다"고 했다. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">'트루 라이즈'는 인위적으로 가공된 디지털 이미지에서 관객이 사실적인 느낌을 받는 현상을 말한다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q11c3">프린스가 정의한 트루 라이즈 = 컴퓨터 그래픽으로 가공된 이미지를 관객이 사실적이라고 인식하는 현상. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">영화가 기록이자 증언이라는 주장은 영화의 이미지와 현실 사이에 실제적인 연관성이 존재한다는 의미이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q11c4">필름 영화에서 이미지는 피사체가 실제로 카메라 앞에 존재했음을 확인해 주기 때문에 기록이자 증언이다. 적절하다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">디지털 영화에서 이미지는 0과 1의 정보로 투사되며 관객은 이 정보를 인지 가능한 형태로 전환하여 받아들인다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 것)</div><div class="choice-explanation" data-key="q11c5">"관객이 보는 것은 0과 1로 이루어진 정보가 아니라, 지각 가능한 형태로 전환되어 스크린에 투사된 이미지이다"라고 했다. 0과 1이 투사되는 것이 아니라, 이미 전환된 이미지가 투사된다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 12번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">12번</span><span class="problem-title">㉠~㉢의 관점에 대해 파악한 내용으로 가장 적절한 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-hard">오답률 높음 ★★★★</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>베르토프(㉠·영화-눈), 마노비치(㉡·영화-붓·합성 리얼리즘), 프린스(㉢·지각적 리얼리즘)의 관점 차이를 정확히 파악한다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">②</span><span class="answer-desc">㉠베르토프 = 영화의 현실 재현 능력 중시 / ㉢프린스 = 관객의 인식(지각적 리얼리즘) 중시.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">㉠은 회화에 대한 영화의 우위를, ㉡은 영화에 대한 회화의 우위를 주장하고 있군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q12c1">㉠베르토프: 영화가 회화·사진보다 더 사실적으로 재현한다 = 영화 우위 ✅. 그러나 ㉡마노비치: 영화가 회화나 애니메이션에 더 가까워졌다고 했지, 회화가 영화보다 우위라는 것이 아니다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">㉠은 영화의 현실 재현 능력을, ㉢은 영화를 보는 관객의 인식을 중요하게 생각하겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답</div><div class="choice-explanation" data-key="q12c2">㉠베르토프: '영화-눈' = 현실 재현 능력 중시. ㉢프린스: '지각적 리얼리즘' = 관객의 심리·인식 중시. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">㉡은 카메라가 대상을 포착하는 역량을, ㉢은 영화 이미지가 가상의 세계를 구현하는 역량을 중요하게 생각하겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q12c3">㉡마노비치: 카메라가 아니라 컴퓨터 그래픽으로 가상 세계 구현. ㉢프린스: 가상 세계 구현이 아니라 관객이 사실적이라고 인식하는 심리를 중시한다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">㉠과 ㉢은 모두 영화에서 '지각적 리얼리즘'을 중요하게 생각하겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q12c4">지각적 리얼리즘은 ㉢프린스의 개념이다. ㉠베르토프는 영화-눈(현실 재현)을 중시하며 사진적 리얼리즘에 가깝다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">㉡과 ㉢은 모두 ㉠의 리얼리즘 개념이 디지털 영화의 시대에도 여전히 유효하다고 생각하겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q12c5">㉡마노비치: 영화-눈의 시대가 지나갔다고 주장 → 유효하지 않다고 봄. ㉢프린스: 사진적 리얼리즘은 더 이상 유효하지 않다고 주장. 둘 다 ㉠의 개념이 유효하지 않다고 본다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 13번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">13번</span><span class="problem-title">윗글과 인터뷰를 바탕으로 ㉮, ㉯에 대한 비평문을 작성한다고 할 때, 떠올린 내용으로 적절하지 않은 것은?</span><span class="problem-type">[3점]</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-hard">오답률 최상 ★★★★★</span><span class="diff-badge diff-hard">자료 적용형 · 3점</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>감독 A의 발언을 지문의 세 개념(영화-눈·영화-붓·지각적 리얼리즘)에 정확히 대응시킨다. ㉮=필름 작업(이전 영화들) / ㉯=디지털 기술 사용(이번 작품).</div>
+  </div>
+
+  <div class="interview-box">
+    <div class="interview-box-label">인터뷰 — 감독 A</div>
+    ㉮ 이전 영화들: 필름 작업만 고집<br>
+    · 디지털 영화에 부정적이었음<br>
+    · 자신의 영화가 언제나 현실과 밀접한 관계를 맺기 원함<br>
+    · 삶의 다양한 양상들이 영화에 드러나기를 원함<br><br>
+    ㉯ 이번 작품: 디지털 기술 사용<br>
+    · 역사적 사건의 현실성을 높이는 목적으로만 컴퓨터 그래픽 최소한도로 사용<br>
+    · 관객이 실제 현장에 있는 듯한 느낌을 받았다고 함
+  </div>
+
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">③</span><span class="answer-desc">A는 '현실과 밀접한 관계를 맺기 원했다'고 했다. 이것은 '영화-붓'(현실 재현을 넘어 상상의 세계 표현)이 아니라 오히려 '영화-눈'(현실 재현)과 가깝다. ㉯에 대한 비평에서 '영화-붓'과 '합성 리얼리즘'을 중시한다고 하면 틀렸다.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">A가 필름 작업을 고집했던 것을 통해 ㉮에 대한 비평에서 A가 영화에서 현실의 역동적 양상을 포착하려고 노력했다는 것을 이야기할 수 있겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q13c1">필름 작업 고집 = 현실과 밀접한 관계 추구 = 베르토프의 영화-눈(현실의 역동적 양상 포착)과 연결. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">A가 삶의 다양한 양상들이 자신의 영화에 드러나기를 원했다는 것을 통해 ㉮에 대한 비평에서 A가 현실의 총체적 인식을 중요하게 생각하고 있다는 것을 이야기할 수 있겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q13c2">'삶의 다양한 양상' = 현실의 총체적 인식(베르토프의 '정확하고 총체적인 인식'). 적절하다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">A가 자신의 영화가 현실과 밀접한 관련을 맺고 있기를 바란다는 것을 통해 ㉯에 대한 비평에서 A가 '영화-붓'과 '합성 리얼리즘'을 중시한다는 점을 이야기할 수 있겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 것)</div><div class="choice-explanation" data-key="q13c3">'영화-붓'과 '합성 리얼리즘'은 현실 재현을 넘어 상상의 세계를 구현하는 것이다. 그런데 A는 '현실과 밀접한 관계를 맺기 원한다'고 했으므로, A의 지향은 영화-눈(현실 재현)에 가깝다. 영화-붓과 합성 리얼리즘을 중시한다고 하면 틀렸다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">A가 컴퓨터 그래픽을 사용하면서도 최소화하려는 것을 통해 ㉯에 대한 비평에서 A가 '영화-눈'의 가치를 여전히 중요하게 생각하고 있다는 것을 이야기할 수 있겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q13c4">컴퓨터 그래픽 최소화 = 현실과의 연관성 유지 = 영화-눈의 가치 중시. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">A가 컴퓨터 그래픽에 대한 관객들의 반응을 긍정적으로 평가하는 것을 통해 ㉯에 대한 비평에서 A가 '지각적 리얼리즘'을 의도하고 연출했다는 것을 이야기할 수 있겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q13c5">관객이 '실제 현장에 있는 듯한 느낌' = 가공된 이미지에서 사실적 느낌 = 지각적 리얼리즘. 적절하다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- ===== 14번 ===== -->
+  <div class="section-divider"><span class="section-label">지문 2 · 정보 접근제어</span><span class="section-line"></span></div>
+
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">14번</span><span class="problem-title">윗글의 내용과 일치하지 않는 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-med">오답률 중</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>기본 개념(접근·객체·주체·접근제어목록·접근제어행렬)의 정의를 정확히 파악하고 있는지를 묻는다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">⑤</span><span class="answer-desc">접근제어목록은 '특정 객체에 대한 접근 권한을 갖는 주체가 나열된 목록'이다. 즉 객체를 기준으로 주체를 나열한 것이지, 주체를 기준으로 객체를 목록화한 것이 아니다.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">접근제어행렬은 접근 권한을 나타내는 테이블이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (일치하는 것)</div><div class="choice-explanation" data-key="q14c1">접근제어행렬 = 주체를 행, 객체를 열로 구성한 테이블. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">임의적 접근제어의 접근 권한 표현에는 접근제어목록이 주로 사용된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (일치하는 것)</div><div class="choice-explanation" data-key="q14c2">지문에 명시되어 있다. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">접근은 시스템과의 상호 작용을 통해 시스템 자원을 사용하는 것을 목적으로 한다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (일치하는 것)</div><div class="choice-explanation" data-key="q14c3">접근의 정의에 부합한다. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">접근제어에서는 정보 주체와 정보 객체에 부여된 중요도나 신뢰도에 따라 접근 권한이 관리된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (일치하는 것)</div><div class="choice-explanation" data-key="q14c4">보안등급 = 중요도 또는 신뢰도. 보안등급에 따라 접근 권한 관리. 적절하다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">접근제어목록은 특정 정보 주체가 접근할 수 있는 정보 객체를 목록화하여 관리하기 위해 사용된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (일치하지 않는 것)</div><div class="choice-explanation" data-key="q14c5">반대다. 접근제어목록 = '특정 객체에 대한 접근 권한을 갖는 주체가 나열된 목록'. 기준이 주체가 아니라 객체다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 15번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">15번</span><span class="problem-title">㉠과 ㉡에 대한 이해로 적절하지 않은 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-med">오답률 중</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>임의적(㉠)과 강제적(㉡) 접근제어의 차이를 정확히 구분한다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">②</span><span class="answer-desc">지문에 '강제적 접근제어에서는 정보 객체의 소유자 외의 정보 주체가 해당 객체를 변경하는 것을 방지하기 위해 사용된다'는 내용이 없다. 강제적 접근제어의 목적은 '일률적 통제'이지 소유자 외의 주체가 변경하는 것을 방지하기 위한 것이라고 특정하지 않았다.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">㉠과 달리 ㉡은 중앙화된 방식으로 접근 권한을 통제하기 때문에 일률적인 권한 관리가 가능하다는 특징이 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q15c1">강제적 접근제어 = 중앙화 + 일률적 통제. 임의적은 소유자가 임의로 변경 가능해 일률적 통제 어려움. 적절하다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">㉠과 달리 ㉡은 정보 객체의 소유자 외의 정보 주체가 해당 객체를 변경하는 것을 방지하기 위해 사용되는 방식이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 것)</div><div class="choice-explanation" data-key="q15c2">지문에 강제적 접근제어가 '소유자 외의 주체가 객체를 변경하는 것을 방지하기 위해' 사용된다는 내용이 없다. 강제적 접근제어의 특징은 중앙화된 일률적 통제이다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">㉡과 달리 ㉠은 정보 객체의 소유자가 접근 권한을 관리하기 때문에 권한 관리가 유연한 방식이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q15c3">임의적 접근제어 = 소유자가 관리 = 유연. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">㉠과 ㉡은 모두 권한을 부여하고 관리하기 위해 사용된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q15c4">두 방식 모두 접근제어 = 권한 부여·관리. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">㉠과 ㉡은 모두 접근제어행렬을 이용한 접근 권한 표현이 가능한 방식이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q15c5">접근제어행렬은 접근 권한을 나타내는 표 형식. 임의적은 목록이 주로 쓰이지만 행렬도 불가능하다는 내용이 없다. 적절하다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 16번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">16번</span><span class="problem-title">㉮의 이유로 가장 적절한 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-hard">오답률 높음 ★★★★</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>㉮: '벨라파둘라 모델은 기밀 정보의 유출 방지에 적합하다'는 이유를 묻는다. 벨라파둘라의 쓰기 규칙에서 답을 찾아야 한다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">③</span><span class="answer-desc">벨라파둘라 모델: 정보 주체는 자신보다 낮은 등급의 문서에 쓰는 것이 금지된다. → 높은 등급의 기밀 정보가 낮은 등급의 문서에 기록되어 유출되는 것을 막는다.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">정보 객체의 정보가, 같은 등급의 정보 주체로 전달되지 않기 때문이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q16c1">벨라파둘라에서 같은 등급 간 읽기·쓰기는 허용된다. 틀렸다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">정보 주체와 정보 객체의 보안등급이 중앙화된 방식으로 관리되기 때문이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q16c2">중앙화 관리는 강제적 접근제어의 특성 전체에 해당하는 것이지, 벨라파둘라가 기밀 유출 방지에 적합한 특정 이유가 아니다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">정보 주체가 자신보다 낮은 등급의 정보 객체에 쓰는 것이 금지되기 때문이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답</div><div class="choice-explanation" data-key="q16c3">낮은 등급에 쓰기 금지 → 높은 등급(기밀) 정보를 낮은 등급 문서에 기록해서 유출하는 것 방지. 이것이 기밀 유출 방지에 적합한 이유다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">정보 주체가 자신보다 높은 등급의 정보 객체에 쓰는 것이 가능하기 때문이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q16c4">높은 등급에 쓰기 가능한 것은 벨라파둘라의 규칙이 맞지만, 이것이 기밀 유출 방지와 직접 연결되는 이유가 아니다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">정보 주체와 정보 객체를 중요도에 따라 분류하고 이를 테이블을 이용해서 관리하기 때문이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q16c5">접근제어행렬(테이블) 관리는 강제적 접근제어 전반의 특성이지, 벨라파둘라가 기밀 유출 방지에 적합한 특정 이유가 아니다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 17번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">17번</span><span class="problem-title">윗글을 바탕으로 &lt;보기&gt;를 이해한 내용으로 적절하지 않은 것은?</span><span class="problem-type">[3점]</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-hard">오답률 최상 ★★★★★</span><span class="diff-badge diff-hard">보기 적용형 · 3점</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>비바 모델의 읽기/쓰기 규칙을 보기의 접근제어행렬에 정확히 적용한다. 비바 모델: 높은 등급에 쓰기 ❌ / 낮은 등급에 읽기 ❌.</div>
+  </div>
+
+  <div class="bogi-box">
+    <div class="bogi-label">&lt; 보 기 &gt; — 비바 모델 접근제어행렬 (r=읽기, w=쓰기)</div>
+    갑(1등급), 을(2등급), 병(3등급) / A(1등급), B(2등급), C(3등급)<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C<br>
+    갑 &nbsp;[ ]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<br>
+    을 &nbsp;rw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;w&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<br>
+    병 &nbsp;w&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;w&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rw
+  </div>
+
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">②</span><span class="answer-desc">비바 모델에서 읽기 권한: 자신보다 낮은 등급 읽기 ❌, 같거나 높은 등급 읽기 ✅. 을(2등급)은 병(3등급)보다 등급이 높으므로 병보다 낮은 등급 문서를 읽을 수 없다. 따라서 을이 읽기 권한이 많다고 해서 등급이 높다는 것은 맞지 않는다. 실제로는 을(2등급)이 병(3등급)보다 등급이 낮아야 더 많은 문서를 읽을 수 있다.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">모든 주체가 B에 대한 쓰기 권한을, C에 대한 읽기 권한을 가지고 있음을 고려할 때, 갑은 A에 대한 읽기 권한을 가지고 있겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q17c1">모든 주체(갑·을·병)가 B에 쓰기 권한 있음 → B는 모든 주체보다 높거나 같은 등급 = B는 1등급. 모든 주체가 C 읽기 권한 있음 → C는 모든 주체보다 낮거나 같은 등급 = C는 3등급. 을이 A에 r·w 모두 있으므로 을(2등급) = A(1등급?). 갑은 A(1등급)와 같은 1등급 → 갑이 A(1등급) 읽기 ✅. 적절하다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">을은 병에 비해 읽기 권한이 많다는 점을 고려할 때, 보안등급은 을이 병보다 높겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 것)</div><div class="choice-explanation" data-key="q17c2">비바 모델 읽기 규칙: 자신보다 낮은 등급 읽기 ❌, 같거나 높은 등급 읽기 ✅. 읽기 권한이 많다 = 자신보다 낮은 등급이 더 많다 = 자신의 등급이 낮다는 의미. 을이 읽기 권한이 많으면 오히려 을의 등급이 병보다 낮아야 한다. '을이 등급이 높다'는 것이 틀렸다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">을은 A에 대한 읽기 권한과 쓰기 권한을 모두 가지고 있음을 고려할 때, 을과 A의 보안등급은 같겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q17c3">비바 모델: 같은 등급에 읽기·쓰기 모두 가능. 을이 A에 r·w 모두 있으면 을=A 등급. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">을은 C에 대한 읽기 권한이 있으므로 C보다 보안등급이 낮은 을에게 C의 중요 정보가 유출될 수 있겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q17c4">을이 C를 읽을 수 있다 = C는 을보다 높거나 같은 등급(비바 규칙: 같거나 높은 등급 읽기 가능). 그런데 C가 3등급이고 을이 C를 읽으므로 을의 등급 ≤ 3등급. C(3등급)보다 등급이 낮은 을이 C를 읽으면 신뢰도가 낮은 정보가 을에게 전달될 수 있다. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">병이 A와 B에 대한 읽기 권한이 없는 것은 병이 보유한 정보의 신뢰도 하락을 막기 위한 것이겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q17c5">비바 모델: 낮은 등급(신뢰도 낮은) 문서를 읽으면 자신의 신뢰도 하락. 병이 A·B를 읽기 ❌ = A·B가 병보다 낮은 등급(신뢰도 낮음)이기 때문. 병의 신뢰도 보호. 적절하다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- ===== 18번 ===== -->
+  <div class="section-divider"><span class="section-label">지문 3 · 표현의 자유와 인격권</span><span class="section-line"></span></div>
+
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">18번</span><span class="problem-title">(가), (나)에 대한 설명으로 가장 적절한 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-easy">오답률 낮음</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>(가)와 (나)가 각각 무엇을 다루는지를 파악한다. (가)=표현의 자유 확장 양상 / (나)=인격권 침해에 대한 구제 방법.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">②</span><span class="answer-desc">(가) = 표현의 자유가 확장된 양상(사전심의→사후심의, 익명 표현 확대, 명예훼손 책임 완화) / (나) = 인격권 침해에 대한 구제 방법(삭제 청구, 정정·반론·추후보도 청구, 방영금지가처분)</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">(가)는 표현의 자유를 보호하는 절차를, (나)는 인격권의 필요성을 설명하고 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q18c1">(가)는 절차가 아니라 표현의 자유가 확장된 양상. (나)는 인격권의 필요성이 아니라 구제 방법.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">(가)는 표현의 자유가 확장된 양상을, (나)는 인격권 침해에 대한 구제 방법을 소개하고 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답</div><div class="choice-explanation" data-key="q18c2">적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">(가)는 표현의 자유가 강조된 배경을, (나)는 인격권의 정의에 대한 다양한 시각을 제시하고 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q18c3">(나)는 인격권의 정의에 대한 다양한 시각이 아니라 구체적 구제 수단들을 소개한다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">(가)는 표현의 자유에 관한 상반되는 의견을, (나)는 인격권에 관한 절충적인 의견을 제시하고 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q18c4">(가)는 상반되는 의견 제시가 아니라 표현의 자유 확장 양상 서술. (나)도 절충적 의견이 아닌 구제 방법 소개.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">(가)와 (나)는 모두 표현의 자유와 관련하여 대립되는 학자들의 이론을 비교하여 설명하고 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q18c5">학자들의 이론 비교가 주된 서술 방식이 아니다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 19번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">19번</span><span class="problem-title">(가)에 대한 이해로 가장 적절한 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-med">오답률 중</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>(가)의 세 가지 변화(규제 방식·익명 표현·명예훼손 책임)를 정확히 이해하고 있는지를 묻는다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">③</span><span class="answer-desc">공적 인물에 대한 인격권과 표현의 자유가 대립할 때는 표현의 자유를 우위에 둔다. 공론의 장에 나선 공적 인물의 인격권은 표현의 자유를 위해 한발 물러서야 한다고 했다.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">상업적 광고에 대한 심의는 사후에만 허용된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q19c1">"법적인 사후심의나 자율적인 사전심의로 대체되었다"고 했다. 사후에만 허용되는 것이 아니다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">표현의 자유를 보장하는 이유는 개인의 명예 보호와 민주주의 발전을 위해서이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q19c2">"개인의 인격 발현과 민주주의의 유지 발전"이라고 했다. '명예 보호'가 아니라 '인격 발현'이 맞다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">공적 인물에 대한 인격권과 표현의 자유가 대립할 때는 표현의 자유를 우위에 둔다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답</div><div class="choice-explanation" data-key="q19c3">"공론의 장에 나선 공적 인물의 명예나 초상권 등의 인격권은 표현의 자유를 위해 한발 물러서야 한다"고 했다. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">공적 사안에 대한 언론의 무분별한 보도를 방지하기 위해 '공적 인물·공적 사안의 법리'가 채택되었다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q19c4">이 법리는 무분별한 보도를 방지하기 위한 것이 아니라, 공적 인물·사안에 대한 언론의 법적 책임을 완화하기 위한 것이다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">영상물에 대한 심의가 검열이라고 판단된 것은 심의 시기와 관련 없이 행정 기관이 주체가 되어 진행되었기 때문이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답</div><div class="choice-explanation" data-key="q19c5">'심의 시기와 관련 없이'가 문제다. 지문에서는 '사전심의제도'라고 특정했다. 행정 기관이 주체인 것도 이유지만, '사전' 심사라는 점도 포함된다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 20번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">20번</span><span class="problem-title">다음은 학생이 작성한 학습 활동지이다. (나)를 바탕으로 할 때, 적절하지 않은 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-med">오답률 중</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>(나)의 각 구제 수단(삭제 청구·기사삭제청구권·정정보도 청구 등)을 정확히 파악하고 있는지를 묻는다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">①</span><span class="answer-desc">기사삭제청구권은 '법률에 규정은 없지만 판례를 통해 인정'된다고 했다. '법률에 규정된'이라고 한 것이 틀렸다.</span></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">법률에 규정된 기사삭제청구권을 사용할 수 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 것)</div><div class="choice-explanation" data-key="q20c1">"기사삭제청구권은 법률에 규정은 없지만, 법원은 … 판례를 통해 인정하고 있다"고 했다. '법률에 규정된'이 틀렸다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">보도 내용 중 일부가 진실이 아닌 경우 언론중재위원회에 기사의 정정을 청구할 수 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q20c2">정정보도청구권: 진실하지 않을 때 고쳐달라고 요구. 언론중재위원회에 청구 가능. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">'정보통신망법'에 근거해 삭제를 요청할 수 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q20c3">정보통신망법에 의거 서비스 제공자에게 삭제 요청 가능. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">인터넷 서비스 제공자에게 피해 사실을 소명하고 댓글의 삭제를 요청할 수 있다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q20c4">서비스 제공자에게 피해 사실 소명 후 삭제 요청. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">기사의 허위성 여부는 피해자가 입증해야 한다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q20c5">"기사의 허위성은 피해자가 입증해야 한다"고 명시되어 있다. 적절하다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 21번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">21번</span><span class="problem-title">㉠을 바탕으로 ㉡을 비판한 내용으로 적절하지 않은 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-hard">오답률 최상 ★★★★★</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>과잉금지원칙(㉠)의 4요소로 방영금지가처분(㉡)을 비판한다. '비판'이므로 각 선지가 방영금지가처분의 문제점을 드러내는지를 확인해야 한다. 실제로 헌법재판소는 방영금지가처분이 과잉금지원칙에 위배되지 않는다고 했으므로, '위배된다'는 비판 논리가 성립하는지를 따진다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">⑤</span><span class="answer-desc">법익의 균형성: '허위 사실의 방송을 금지함으로써 얻는 이익보다, 표현의 자유를 제한함으로써 발생하는 불이익이 크다'면 법익의 균형성을 충족하지 못하는 것 = 비판 논리 성립. 그러나 선지 ⑤는 '법익의 균형성을 충족한다'고 했으므로 비판이 아니라 옹호다. 오답.    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">행정 기관이 주체가 되어 심사하는 것이 아니므로 '사전억제의 금지원칙'에 위반되지 않는다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절하지 않은 비판)</div><div class="choice-explanation" data-key="q21c1">이 선지는 사전억제의 금지원칙에 위반되지 '않는다'고 하므로 방영금지가처분을 옹호하는 것처럼 보인다. 그러나 방영금지가처분은 법원이 주체가 되어 심사하므로 행정 기관이 주체인 검열과 다르다 — 이것이 '비판'의 내용이 아니라 '반박'의 근거다. 이 선지는 비판 내용으로 적절하지 않다. 그러나 정답 ⑤가 더 명백하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">방송으로 인해 훼손된 인격은 다시 회복되기 어려우므로 이를 예방한다는 '목적의 정당성'이 인정된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (비판이 아닌 옹호)</div><div class="choice-explanation" data-key="q21c2">목적의 정당성이 '인정된다'는 것은 방영금지가처분을 지지하는 논리다. 과잉금지원칙으로 비판하려면 목적의 정당성이 '인정되지 않는다'고 해야 하는데, 이 선지는 오히려 인정된다고 한다. 비판으로 적절하지 않아 보이지만, 과잉금지원칙의 4요소를 모두 충족해야 합헌이므로 하나라도 충족하지 못하면 위헌이라는 비판이 가능하다. 이 선지 단독으로는 문제가 없다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">인격권을 손상할 것이 명백한 방송이라면, 이를 사전에 금지하는 것이 불가피하므로 '수단의 적절성'이 인정된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (비판이 아닌 옹호)</div><div class="choice-explanation" data-key="q21c3">수단의 적절성이 '인정된다'는 것도 방영금지가처분을 지지하는 논리. ②③이 각 요소가 인정된다는 내용이고, ④가 침해의 최소성 충족, ⑤가 법익의 균형성 관련이다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">현저하게 피해가 예상되는 경우에만 제한적으로 허용한다는 점에서 '침해의 최소성'이 인정된다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (비판이 아닌 옹호)</div><div class="choice-explanation" data-key="q21c4">침해의 최소성이 '인정된다' = 방영금지가처분 지지.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">허위 사실의 방송을 금지함으로써 얻는 이익보다, 표현의 자유를 제한함으로써 발생하는 불이익이 크다는 면에서 '법익의 균형성'을 충족한다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 비판)</div><div class="choice-explanation" data-key="q21c5">논리 오류: '표현의 자유를 제한함으로써 발생하는 불이익이 더 크다'면 법익의 균형성을 충족하지 '못한다'. 즉 이것은 비판 논리가 되어야 하는데, 선지가 '충족한다'고 결론 내렸다. 비판 내용과 결론이 반대로 되어 있다. 이 선지가 비판으로 적절하지 않다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 22번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">22번</span><span class="problem-title">ⓐ~ⓔ의 문맥상 의미를 파악한 것으로 적절하지 않은 것은?</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-easy">오답률 낮음</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>어휘의 문맥상 의미 파악 문제. ⓑ '지체 없이'의 의미가 핵심 함정이다.</div>
+  </div>
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">②</span><span class="answer-desc">ⓑ '지체 없이'는 '즉시, 미루지 않고'라는 의미이다. '충분히 검토하여 착오가 없이'라는 의미가 아니다. 지체 없이 삭제 = 미루지 않고 바로 삭제.</span></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">ⓐ : 근거를 갖추어 피해 사실을 '밝혀 설명하고'라는 의미이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q22c1">소명(疏明) = 근거를 갖추어 밝혀 설명함. 적절하다.</div></div></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">ⓑ : 게시물을 충분히 검토하여 '착오가 없이'라는 의미이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 것)</div><div class="choice-explanation" data-key="q22c2">지체(遲滯) 없이 = 미루거나 늦추지 않고, 즉시. '충분히 검토하여 착오가 없이'가 아니다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">ⓒ : 피해 사실이 '분명하게 드러나 있는'이라는 의미이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q22c3">현저(顯著)한 = 두드러지게 눈에 띄는, 분명하게 드러나 있는. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">ⓓ : 신청이 '인정되고 받아들여질'이라는 의미이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q22c4">인용(引用)될 = (소송에서) 청구가 받아들여질. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">ⓔ : 검열이라는 주장을 '받아들이지 않았다'라는 의미이다.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q22c5">부인(否認) = 사실이나 주장을 인정하지 않음. 적절하다.</div></div></div>
+  </div>
+
+  <div class="problem-divider"></div>
+
+  <!-- 23번 -->
+  <div class="problem-header">
+    <div class="problem-header-top"><span class="problem-num-badge">23번</span><span class="problem-title">(가)와 (나)를 참고하여 &lt;보기&gt;를 이해한 내용으로 적절하지 않은 것은?</span><span class="problem-type">[3점]</span></div>
+    <div class="difficulty-row"><span class="diff-badge diff-hard">오답률 높음 ★★★★</span><span class="diff-badge diff-hard">보기 적용형 · 3점</span></div>
+    <div class="problem-point"><div class="problem-point-label">이 문제가 묻는 것</div>보기의 구체적 사례(갑 신문사·일반인 B·을 방송사·A)에 (가)(나)의 개념을 정확히 적용한다.</div>
+  </div>
+
+  <div class="bogi-box">
+    <div class="bogi-label">&lt; 보 기 &gt;</div>
+    · '갑' 신문사: 공적 인물 A가 불법 거래로 부당 이익 의혹 기사<br>
+    · 일반인 B: 포털 게시판에 보도된 의혹 외 A가 추가로 부당 이익 얻은 적 있다는 글 익명으로 올림<br>
+    · '을' 방송사: A의 부당 이익 수취 의혹 시사 보도 프로그램 1주일 후 방영 예고<br>
+    · A: 방영금지가처분 신청
+  </div>
+
+  <div class="problem-group">
+    <div class="answer-banner"><span class="answer-label">정답</span><span class="answer-num">①</span><span class="answer-desc">A에 대한 의혹이 진실이라면, A는 '갑' 신문사의 기사를 '반박하는 내용을 보도해 달라고 청구할 수 없다'는 것이 틀렸다. 반론보도청구권은 '진실 여부와 관계없이' 대립되는 반박적 주장을 보도해 달라고 요구할 수 있다. 따라서 의혹이 진실이더라도 반론보도청구는 가능하다.</span></div>
+    <div class="choice-block correct" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">①</span><span class="choice-text">A에 대한 의혹이 진실이라면, A는 '갑' 신문사의 기사를 반박하는 내용을 보도해 달라고 청구할 수 없겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✓ 정답 (적절하지 않은 것)</div><div class="choice-explanation" data-key="q23c1">반론보도청구권은 '언론 보도의 진실 여부와 관계없이' 반박적 주장을 보도해 달라고 요구하는 것이다. 의혹이 진실이더라도 A는 반론보도청구를 할 수 있다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">②</span><span class="choice-text">A의 혐의가 무죄로 종결되고 A의 청구가 있다면, 법원은 '을' 방송사에 해당 사실을 보도하라고 판결하겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q23c2">추후보도청구권: 무죄 확정 또는 혐의없음으로 종결 + 피해자 청구 → 법원은 보도하라고 판결 가능. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">③</span><span class="choice-text">B가 게시한 A에 대한 의혹이 진실이 아니며 A의 삭제 요청이 있었다면, 포털의 서비스 제공자는 게시물을 삭제해야겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q23c3">정보통신망법에 의거 서비스 제공자는 삭제 요청 시 지체 없이 삭제해야 한다. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">④</span><span class="choice-text">A가 명예훼손 책임을 '갑' 신문사에게 묻는다면, 법원은 A가 사적 인물이 아니라는 점을 고려하여 언론의 책임을 완화하겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q23c4">A = 공적 인물. 공적 인물에 대한 언론 보도 = 법적 책임 완화. 적절하다.</div></div></div>
+    <div class="choice-block wrong" onclick="toggleChoice(this)"><div class="choice-trigger"><span class="choice-num">⑤</span><span class="choice-text">법원이 방영금지가처분 신청을 기각했다면, '을' 방송사가 방송하려는 내용이 진실이거나 A의 인격권을 중대하고 현저하게 침해하지 않는다고 판단했겠군.</span><span class="choice-arrow">▾</span></div><div class="choice-panel"><div class="choice-verdict">✗ 오답 (적절한 것)</div><div class="choice-explanation" data-key="q23c5">방영금지가처분 요건: ①진실이 아님 ②중대하고 현저한 손해. 기각 = 이 요건을 충족하지 않는다고 판단 = 진실이거나 현저한 침해가 없다고 판단. 적절하다.</div></div></div>
+  </div>
+
+</div><!-- end tab-problems -->
+</div><!-- end page -->
+
+<script>
+function switchTab(id,el){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');el.classList.add('active');}
+function toggle(block){if(editMode)return;block.classList.toggle('open');}
+function toggleChoice(block){if(editMode)return;block.classList.toggle('open');if(!block.classList.contains('revealed'))block.classList.add('revealed');const group=block.closest('.problem-group');if(group&&block.classList.contains('correct')){const banner=group.querySelector('.answer-banner');if(banner)banner.classList.add('revealed');}}
+function toggleAll(cls,open){document.querySelectorAll('.'+cls).forEach(b=>{if(open)b.classList.add('open');else b.classList.remove('open');});}
+let editMode=false;
+function toggleEdit(){editMode=!editMode;const btns=document.querySelectorAll('#editBtn,#editBtn2');const bodies=document.querySelectorAll('.comment-body,.choice-explanation,.summary-body');if(editMode){btns.forEach(b=>{b.textContent='✓ 편집 종료';b.classList.add('edit-active');});bodies.forEach(el=>{el.contentEditable='true';const ph=el.querySelector('.summary-placeholder');if(ph)ph.remove();});document.querySelectorAll('.sentence-block,.choice-block').forEach(b=>b.style.pointerEvents='none');document.querySelectorAll('.comment-body,.choice-explanation,.summary-body').forEach(el=>{el.style.pointerEvents='auto';el.parentElement.style.pointerEvents='auto';});toggleAll('sentence-block',true);toggleAll('choice-block',true);}else{btns.forEach(b=>{b.textContent='✏ 편집 모드';b.classList.remove('edit-active');});bodies.forEach(el=>{el.contentEditable='false';});document.querySelectorAll('.sentence-block,.choice-block').forEach(b=>b.style.pointerEvents='');saveAll(false);}}
+function saveAll(showToast=false){
+  document.querySelectorAll('[data-key]').forEach(el=>{localStorage.setItem(el.dataset.key+'_saved',el.innerHTML);});
+  if(showToast){
+    const parser=new DOMParser();const doc=parser.parseFromString('<!DOCTYPE html>\n'+document.documentElement.outerHTML,'text/html');
+    document.querySelectorAll('[data-key]').forEach(el=>{const t=doc.querySelector('[data-key="'+el.dataset.key+'"]');if(t){t.innerHTML=el.innerHTML;t.removeAttribute('contenteditable');}});
+    doc.querySelectorAll('#editBtn,#editBtn2').forEach(el=>{el.textContent='✏ 편집 모드';el.classList.remove('edit-active');});
+    doc.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+    const html='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2028_수능예시_독서해설.html';a.click();URL.revokeObjectURL(a.href);
+    const toast=document.getElementById('saveToast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2500);
+  }
+}
+function loadAll(){document.querySelectorAll('[data-key]').forEach(el=>{const saved=localStorage.getItem(el.dataset.key+'_saved');if(saved)el.innerHTML=saved;});}
+setInterval(()=>saveAll(false),5000);
+window.addEventListener('DOMContentLoaded',loadAll);
+</script>
+</body>
+</html>
